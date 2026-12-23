@@ -64,9 +64,21 @@ const projects = {
       title: "The Magic Snowman",
       description: `The 1987 story, remade for listening.<br>Sound design and production by May ElShams.`,
 
-      // To add a sample, put the audio file in this folder and use:
-      // media: `<audio class="audio-player" controls preload="none" src="your-file.mp3"></audio>`,
-      media: "",
+      // Small player beside the text, because the video is a still picture
+      compact: true,
+
+      media: `
+        <div class="embed-container video-embed">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/ap5mraNm-DU"
+            title="The Magic Snowman audiobook"
+            loading="lazy"
+            allow="encrypted-media; fullscreen; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+      `,
 
       timeline: [
         {
@@ -277,7 +289,7 @@ function renderProjects() {
 
   projectContainer.innerHTML = categoryProjects.map((project, index) => `
 
-    <article class="project">
+    <article class="project${project.compact ? " project-compact" : ""}">
 
       ${project.media ? `<div class="project-media">${project.media}</div>` : ""}
 
